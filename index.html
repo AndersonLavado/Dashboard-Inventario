@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CELSA - Dashboard de Inventario en Planta</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--green:#E30613;--green2:#E30613;--teal:#E30613;--ink:#1A1A1A;--muted:#666;--line:#D1D1D6;--bg:#F5F5F7;--white:#fff;--blue:#2563eb;--amber:#d97706;--red:#E30613;--slate:#64748b;--shadow:0 4px 12px rgba(0,0,0,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -14,10 +15,20 @@ header{background:#fff;color:#1A1A1A;padding:15px 24px;display:flex;align-items:
 .logo-sub{font-size:8px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-top:4px;text-align:center;white-space:nowrap;color:#000}
 .brand h1{font-size:clamp(19px,2.1vw,28px);margin:0;font-weight:800;letter-spacing:.2px;color:#1A1A1A}.brand p{margin:3px 0 0;color:#666}.head-meta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12px;color:#555}.live{background:#E30613;color:white;border-radius:7px;padding:8px 13px;font-weight:800;white-space:nowrap}
 .btn-refresh{background:#E30613;color:#fff;border:none;border-radius:7px;padding:8px 15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s}.btn-refresh:hover{background:#333}.btn-refresh:disabled{background:#999;cursor:not-allowed}
+.btn-send { background: #2563eb; color: #fff; border: none; border-radius: 7px; padding: 8px 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.2s; margin-left: 10px; }
+.btn-send:hover { background: #1d4ed8; }
+.btn-send:disabled { background: #999; cursor: not-allowed; }
+
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 90px)}aside{background:#E30613;color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:8px}.navbtn{border:0;background:transparent;color:inherit;text-align:left;padding:13px 12px;border-radius:10px;cursor:pointer;font-weight:650;display:flex;gap:11px;align-items:center}.navbtn span:first-child{font-size:18px;width:24px;text-align:center}.navbtn:hover{background:#b80510}.navbtn.active{background:#b80510;color:white;box-shadow:inset 3px 0 #fff}.navnote{margin-top:auto;font-size:12px;opacity:.7;padding:12px}
 main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 16px}.section-head h2{margin:0;font-size:21px;border-left:4px solid #E30613;padding-left:10px}.section-head p{margin:4px 0 0;color:var(--muted)}.section-tag{color:#E30613;background:#fff0f1;padding:7px 10px;border-radius:8px;font-weight:750;font-size:12px;white-space:nowrap;border:1px solid #ffd1d5}
 .grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.kpi,.panel,.location-card{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.kpi{padding:17px;min-width:0}.kpi-top{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:650;font-size:12px}.kpi-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fff0f1;color:#E30613;font-size:21px;flex-shrink:0}.kpi-value{font-size:clamp(22px,2.1vw,31px);font-weight:850;letter-spacing:-.7px;margin:8px 0 2px}.kpi-sub{font-size:12px;color:var(--muted)}.progress{height:8px;background:#e8eef2;border-radius:99px;overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#E30613,#ff5963);border-radius:99px}.two-col{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);margin-bottom:16px}.panel{overflow:hidden}.panel-title{background:#fff;color:#1A1A1A;padding:13px 15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #E30613}.panel-body{padding:15px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}th{background:#F5F5F7;color:#333;text-align:left;font-weight:750;white-space:nowrap;border-top:1px solid #D1D1D6}td,th{padding:11px 10px;border-bottom:1px solid #e7edf1}tbody tr:hover{background:#f7fbfa}.status{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.ok{color:#087f5b;background:#dcf7eb}.warn{color:#a45b00;background:#fff0d6}.late{color:#c52e38;background:#ffe4e6}.idle{color:#52677d;background:#e9eff4}.mini-progress{display:flex;align-items:center;gap:8px;min-width:105px}.mini-progress .progress{flex:1;margin:0;height:7px;min-width:55px}.mini-progress b{font-size:11px;min-width:30px}.chart-area{height:250px;display:flex;align-items:flex-end;gap:12px;padding:20px 10px 28px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 48px,#eaf0f3 49px,#eaf0f3 50px)}.bar-col{height:100%;flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:7px;min-width:0}.bar{width:min(36px,70%);background:linear-gradient(#26c6a3,#087f68);border-radius:6px 6px 0 0;min-height:3px;position:relative}.bar-label{font-size:10px;color:var(--muted);text-align:center}.bar-val{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:#E30613;white-space:nowrap}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:5px;min-width:155px;flex:1}.field label{font-size:12px;color:#52677d;font-weight:750}.field input,.field select{border:1px solid #E30613;border-radius:9px;background:white;padding:10px 11px;color:var(--ink);font:inherit;min-width:0;width:100%;outline:none;min-height:43px}.field input:focus,.field select:focus{border-color:#E30613;box-shadow:0 0 0 3px #E3061322}.filter-panel{padding:14px;margin-bottom:16px}.location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-card{padding:16px;border-top:3px solid #E30613}.location-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.location-title h3{margin:0;font-size:16px}.location-title p{margin:3px 0;color:var(--muted);font-size:12px}.loc-metric{display:flex;justify-content:space-between;align-items:end;margin:14px 0 8px}.loc-metric strong{font-size:24px}.loc-meta{font-size:12px;color:var(--muted)}.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #e8eef2;padding-top:12px;margin-top:12px}.time-label{font-size:11px;color:var(--muted);margin-bottom:3px}.time-value{font-weight:750;font-size:12px}.expand{border:0;background:transparent;color:#E30613;font:inherit;font-weight:800;cursor:pointer;padding:8px 0 0;text-align:left;display:inline-block;transition:color .2s}.expand:hover{color:#b80510}.detail{margin-top:10px;padding:11px;background:#fff6f6;border:1px solid #ffdadd;border-radius:9px;font-size:12px;display:grid;gap:5px}.detail.hidden-detail{display:none!important}.summary-strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.summary-box{padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}.summary-box .s-label{font-size:12px;color:var(--muted)}.summary-box strong{display:block;font-size:23px;margin-top:5px}.product-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}.product-kpi{padding:20px;border-radius:14px;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}.product-kpi .symbol{font-size:21px;font-weight:900;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#fff0f1;color:#E30613;margin-bottom:10px}.product-kpi.cu .symbol{background:#fff0f1;color:#E30613}.product-kpi.al .symbol{background:#f0f0f2;color:#555}.product-kpi .label{color:var(--muted);font-size:12px}.product-kpi strong{display:block;font-size:clamp(22px,2vw,30px);margin:4px 0}.product-kpi small{color:var(--muted)}.product-table{min-width:760px}.group-row{cursor:pointer}.group-row td:first-child{font-weight:800}.chev{display:inline-block;width:19px;color:#E30613;font-size:14px}.subrow{background:#fbfdfd}.subrow td{padding-left:28px}.subrow-2{background:#f4f9f8}.subrow-2 td{padding-left:45px}.empty{padding:25px;text-align:center;color:var(--muted)}.footnote{color:var(--muted);font-size:11px;margin-top:12px}.pill{display:inline-block;background:#fff0f1;color:#B80510;padding:4px 8px;border-radius:6px;font-size:11px}
 .loading{position:fixed;inset:0;background:rgba(255,255,255,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:9999}.loading.show{display:flex}.spinner{width:48px;height:48px;border:4px solid #D1D1D6;border-top-color:#E30613;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+/* 🟢 Estilos para ordenamiento */
+th.sortable { cursor: pointer; position: relative; padding-right: 20px; user-select: none; }
+th.sortable:hover { background: #e5e5e5; }
+th.sortable::after { content: '⇅'; position: absolute; right: 5px; color: #999; font-size: 10px; top: 50%; transform: translateY(-50%); }
+th.sort-asc::after { content: '▲'; color: #E30613; }
+th.sort-desc::after { content: '▼'; color: #E30613; }
 @media(max-width:1100px){.layout{grid-template-columns:180px minmax(0,1fr)}main{padding:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){header{padding:14px}.layout{display:block}aside{position:sticky;top:0;z-index:5;flex-direction:row;overflow:auto;padding:8px;gap:5px}.navbtn{white-space:nowrap;padding:10px;font-size:12px}.navbtn span:first-child{width:auto}.navnote{display:none}main{padding:12px}.kpis{gap:9px}.kpi{padding:12px}.kpi-icon{width:32px;height:32px}.location-grid,.product-kpis{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.head-meta{gap:8px}.head-meta .meta-date{display:none}.section-head{align-items:center}.section-head h2{font-size:18px}.panel-body{padding:10px}.time-grid{gap:8px}}
 </style>
@@ -36,6 +47,7 @@ main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.sec
     <span class="live">● EN VIVO</span>
     <span>Última actualización<br><b id="updateTime">Cargando...</b></span>
     <button class="btn-refresh" id="btnRefresh" onclick="cargarDatos(true)"><i class="fas fa-sync-alt"></i> Actualizar</button>
+    <button class="btn-send" id="btnSendEmail" onclick="descargarYEnviar()"><i class="fas fa-paper-plane"></i></button>
   </div>
 </header>
 <div class="layout">
@@ -86,7 +98,6 @@ main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.sec
   <div class="grid location-grid" id="locationCards"></div>
 </section>
 
-<!-- 🟢 NUEVAS PESTAÑAS PARA CADA PRODUCTO -->
 <template id="productPageTemplate">
   <div class="section-head"><div><h2>Detalle Producto</h2><p>Vista de composición de peso con desglose por ubicación, producto y lote.</p></div><span class="section-tag">● Detalle</span></div>
   
@@ -97,21 +108,22 @@ main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.sec
   </div></div>
 
   <div class="product-kpis">
-    <!-- Tarjeta 1: Peso Neto -->
     <div class="product-kpi neto-card">
       <div class="symbol">⚖</div>
       <div class="label">Peso neto</div>
       <strong class="netTotal">0 t</strong>
       <small class="netTotalKg">0 kg exactos</small>
     </div>
-    <!-- Tarjeta 2: Peso Cu / N° Registros -->
     <div class="product-kpi cu">
       <div class="symbol">Cu</div>
       <div class="label">Peso Cu</div>
       <strong class="cuTotal">0 t</strong>
       <small class="cuTotalKg">0 kg exactos</small>
+      <!-- 🟢 Nuevo campo de Impacto Económico aquí -->
+      <div class="eco-info" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ccc; font-size: 12px; color: #166534; font-weight: 700; display: none;">
+        Impacto Eco: <span class="ecoTotal">$ 0.00</span>
+      </div>
     </div>
-    <!-- Tarjeta 3: Peso Al (oculta en 102/106) -->
     <div class="product-kpi al">
       <div class="symbol">Al</div>
       <div class="label">Peso Al</div>
@@ -125,7 +137,7 @@ main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.sec
     <div class="table-wrap">
       <table class="product-table">
         <thead class="tHead"></thead>
-        <tbody class="productRows"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody>
+        <tbody class="productRows"><tr><td colspan="8" class="empty">Cargando...</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -141,13 +153,25 @@ main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.sec
 
 <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700;color:#555">Cargando datos del dashboard...</p></div>
 
-<script>
+<script id="snapshot-data-script">
+  // En el dashboard en vivo esto es null. En el archivo descargado contendrá los datos congelados.
+  window.SNAPSHOT_DATA = null;
+</script>
+
+<script id="main-app-script">
 const API_URL = 'https://script.google.com/macros/s/AKfycbx4UvnvL2JwBTSPXjADy_vqqW_4aVn-VFS4yGxmC5t4DwC6YZ_Jp0V9cmj5lX994yy_/exec'; 
 
-let DATA = null;
+let DATA = window.SNAPSHOT_DATA || null;
+const IS_SNAPSHOT = Boolean(window.SNAPSHOT_DATA); // Detecta si es un archivo descargado
 let segundosRestantes = 60;
 
+let sortCol = '';
+let sortAsc = true;
+const ubicacionesAbiertas = new Set();
+const filasAbiertas = new Set();
+
 const fmt = n => Number(n || 0).toLocaleString('es-PE', { maximumFractionDigits: 2 });
+const fmtMoney = n => Number(n || 0).toLocaleString('es-PE', { style: 'currency', currency: 'USD' });
 
 function statusOf(s) {
   if (s.total === 0) return 'Sin iniciar';
@@ -192,31 +216,52 @@ function formatDuration(min) {
 }
 
 function showLoading(v) {
-  document.getElementById('loading').classList[v ? 'add' : 'remove']('show');
+  const el = document.getElementById('loading');
+  if (el) el.classList[v ? 'add' : 'remove']('show');
 }
 
-async function apiGet() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 30000);
-    const finalUrl = API_URL + '?action=dashboardData&t=' + Date.now();
-    const resp = await fetch(finalUrl, { cache: 'no-store', signal: controller.signal });
-    clearTimeout(timer);
-    
-    if (!resp.ok) throw new Error('HTTP ' + resp.status + ' al conectar con Google Apps Script.');
-    const text = await resp.text();
-    if (text.trim().startsWith('<')) throw new Error('El servidor devolvió HTML. Revisa los permisos de Apps Script.');
-    try { return JSON.parse(text); } catch (e) { throw new Error('Formato JSON inválido.'); }
-  } catch (err) { throw err; }
+async function apiGet(actionName = 'dashboardData') {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  const finalUrl = API_URL + '?action=' + actionName + '&t=' + Date.now();
+  const resp = await fetch(finalUrl, { cache: 'no-store', signal: controller.signal });
+  clearTimeout(timer);
+  
+  if (!resp.ok) throw new Error('HTTP ' + resp.status + ' al conectar con Google Apps Script.');
+  const text = await resp.text();
+  if (text.trim().startsWith('<')) throw new Error('El servidor devolvió HTML. Revisa los permisos de Apps Script.');
+  try { return JSON.parse(text); } catch (e) { throw new Error('Formato JSON inválido.'); }
 }
 
-async function cargarDatos(manual) {
-  if (manual) {
-    showLoading(true);
-    document.getElementById('btnRefresh').disabled = true;
+async function apiPost(body) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 45000);
+  const resp = await fetch(API_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body),
+    signal: controller.signal
+  });
+  clearTimeout(timer);
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  return await resp.json();
+}
+
+async function cargarDatos(manual, esPrimeraCarga = false) {
+  if (IS_SNAPSHOT) return; // Bloquea cualquier actualización si es un archivo descargado
+
+  const btn = document.getElementById('btnRefresh');
+  const icon = btn ? btn.querySelector('i') : null;
+
+  if (esPrimeraCarga) showLoading(true);
+  if (btn) {
+    btn.disabled = true;
+    if (icon) icon.classList.add('fa-spin');
   }
+
   try {
-    const res = await apiGet();
+    const res = await apiGet('dashboardData');
     if (!res || !res.ok) throw new Error((res && res.msg) || 'El backend no devolvió un OK.');
     
     DATA = res;
@@ -225,15 +270,19 @@ async function cargarDatos(manual) {
       new Date(res.timestamp).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   } catch (err) {
     console.error(err);
-    alert('Error al cargar datos:\n' + err.message);
+    if (manual || esPrimeraCarga) alert('Error al cargar datos:\n' + err.message);
   } finally {
-    showLoading(false);
-    document.getElementById('btnRefresh').disabled = false;
+    if (esPrimeraCarga) showLoading(false);
+    if (btn) {
+      btn.disabled = false;
+      if (icon) icon.classList.remove('fa-spin');
+    }
     segundosRestantes = 60;
   }
 }
 
 function renderAll() {
+  if (!DATA) return;
   renderOverview();
   renderLocations();
   renderProductPages(); 
@@ -305,6 +354,7 @@ function fillSelect(el, values, allLabel, allValue) {
 }
 
 function renderLocations() {
+  if (!DATA) return;
   fillSelect(document.getElementById('locationFilter'), [...new Set(DATA.seguimiento.map(s => s.ubicacion))], 'Todas las ubicaciones', 'Todas');
 
   const loc = document.getElementById('locationFilter').value;
@@ -347,6 +397,8 @@ function renderLocations() {
     const color = st === 'En meta' ? 'linear-gradient(90deg,#0b8d77,#11b99b)' :
                   st === 'Atención' ? '#d97706' : st === 'Retrasado' ? '#dc4242' : '#64748b';
     const tipos = Object.keys(s.porTipo || {}).map(t => `${t}: ${s.porTipo[t]}`).join(' · ') || '—';
+    const isExpanded = ubicacionesAbiertas.has(s.ubicacion);
+
     return `<article class="location-card">
       <div class="location-title">
         <div><h3>${s.ubicacion}</h3><p>Distribución: ${tipos}</p></div>
@@ -369,8 +421,8 @@ function renderLocations() {
         <div><div class="time-label">Duración</div><div class="time-value">${formatDuration(s.duracionMin)}</div></div>
         <div><div class="time-label">Pendientes</div><div class="time-value">${fmt(s.restantes)} registros</div></div>
       </div>
-      <button class="expand" data-expand="${i}">＋ Ver detalle</button>
-      <div class="detail hidden-detail" id="detail-${i}">
+      <button class="expand" data-expand="${i}" data-ubic="${s.ubicacion}">${isExpanded ? '− Ocultar detalle' : '＋ Ver detalle'}</button>
+      <div class="detail ${isExpanded ? '' : 'hidden-detail'}" id="detail-${i}">
         <div><b>Meta:</b> ${fmt(s.tarjetas)} registros</div>
         <div><b>Avance:</b> ${p}%</div>
         <div><b>Estado:</b> ${st}</div>
@@ -383,20 +435,22 @@ function renderLocations() {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      const ubicName = btn.dataset.ubic;
       const detailDiv = document.getElementById('detail-' + btn.dataset.expand);
       if (detailDiv) {
         detailDiv.classList.toggle('hidden-detail');
         if (detailDiv.classList.contains('hidden-detail')) {
           btn.textContent = '＋ Ver detalle';
+          ubicacionesAbiertas.delete(ubicName);
         } else {
           btn.textContent = '− Ocultar detalle';
+          ubicacionesAbiertas.add(ubicName);
         }
       }
     });
   });
 }
 
-// 🟢 RENDERIZADO DE LAS PÁGINAS DE PRODUCTO
 function renderProductPages() {
   const tipos = ['112', '104', '102', '106'];
   
@@ -404,7 +458,8 @@ function renderProductPages() {
     const page = document.getElementById('product' + tipo);
     if (!page) return;
 
-    if (page.innerHTML.trim() === '') {
+    const isFirstInit = page.innerHTML.trim() === '';
+    if (isFirstInit) {
       const tmpl = document.getElementById('productPageTemplate');
       page.appendChild(tmpl.content.cloneNode(true));
     }
@@ -422,83 +477,118 @@ function renderProductPages() {
     fillSelect(elProd, [...productosUnicos], 'Todos los productos', 'Todos');
     fillSelect(elLoc, ubicaciones.map(u => u.ubicacion), 'Todas las ubicaciones', 'Todas');
 
-    // 🟢 MODIFICACIÓN: TARJETAS 102 Y 106
     const gridKpis = page.querySelector('.product-kpis');
     const cardCu = page.querySelector('.product-kpi.cu');
     const cardAl = page.querySelector('.product-kpi.al');
     const cardNeto = page.querySelector('.neto-card');
+    const ecoInfo = page.querySelector('.eco-info');
     
     if (tipo === '102' || tipo === '106') {
-      // Mostrar solo 2 tarjetas
-      cardCu.style.display = ''; // Mantenemos el espacio para la 2da tarjeta
+      cardCu.style.display = ''; 
       cardAl.style.display = 'none';
+      ecoInfo.style.display = 'none';
       
-      // Tarjeta 1: Peso Neto
       cardNeto.querySelector('.label').textContent = 'Peso neto';
-      cardNeto.querySelector('.netTotal').textContent = '0 t';
-      cardNeto.querySelector('.netTotalKg').textContent = '0 kg exactos';
-      
-      // Tarjeta 2: N° Registros
       cardCu.querySelector('.symbol').textContent = '#';
       cardCu.querySelector('.symbol').style.color = '#1A1A1A';
       cardCu.querySelector('.symbol').style.background = '#F0F0F2';
       cardCu.querySelector('.label').textContent = 'Número de Registros';
-      cardCu.querySelector('.cuTotal').textContent = '0';
-      cardCu.querySelector('.cuTotalKg').textContent = 'registros';
-      
-      // Forzar 2 columnas
       gridKpis.style.gridTemplateColumns = '1fr 1fr';
     } else {
-      // Restaurar 104 y 112
       cardCu.style.display = '';
       cardAl.style.display = '';
+      ecoInfo.style.display = 'block';
       
       cardNeto.querySelector('.label').textContent = 'Peso neto';
-      cardNeto.querySelector('.netTotal').textContent = '0 t';
-      cardNeto.querySelector('.netTotalKg').textContent = '0 kg exactos';
-      
       cardCu.querySelector('.symbol').textContent = 'Cu';
       cardCu.querySelector('.symbol').style.color = '#E30613';
       cardCu.querySelector('.symbol').style.background = '#fff0f1';
       cardCu.querySelector('.label').textContent = 'Peso Cu';
-      cardCu.querySelector('.cuTotal').textContent = '0 t';
-      cardCu.querySelector('.cuTotalKg').textContent = '0 kg exactos';
-      
       gridKpis.style.gridTemplateColumns = 'repeat(3, 1fr)';
     }
 
-    // Definir Cabecera de Tabla dinámicamente
-    const th = page.querySelector('.tHead');
-    let headers = ['Detalle', 'Ubicación / Producto', 'Código'];
-    if (tipo === '112' || tipo === '104') {
-      headers.push('Cantidad (km)', 'Peso neto (t)', 'Peso Cu (t)', 'Peso Al (t)');
-    } else {
-      headers.push('Peso neto (t)'); // 🟢 102 y 106 ahora en Toneladas
+    if (isFirstInit) {
+      const th = page.querySelector('.tHead');
+      let headers = [
+        { label: 'Detalle', key: 'detalle', sortable: false },
+        { label: 'Ubicación / Producto', key: 'nombre', sortable: true },
+        { label: 'Código', key: 'codigo', sortable: true }
+      ];
+      if (tipo === '112' || tipo === '104') {
+        headers.push(
+          { label: 'Cantidad (km)', key: 'cantidad', sortable: true },
+          { label: 'Peso neto (t)', key: 'neto', sortable: true },
+          { label: 'Peso Cu (t)', key: 'cu', sortable: true },
+          { label: 'Peso Al (t)', key: 'al', sortable: true },
+          { label: 'Impacto Eco.', key: 'eco', sortable: true }
+        );
+      } else {
+        headers.push({ label: 'Peso neto (t)', key: 'neto', sortable: true });
+      }
+      
+      th.innerHTML = `<tr>${headers.map(h => 
+        `<th class="${h.sortable ? 'sortable' : ''}" data-key="${h.key}">${h.label}</th>`
+      ).join('')}</tr>`;
+
+      th.querySelectorAll('th.sortable').forEach(thEl => {
+        thEl.addEventListener('click', () => {
+          const key = thEl.dataset.key;
+          if (sortCol === key) {
+            sortAsc = !sortAsc;
+          } else {
+            sortCol = key;
+            sortAsc = true;
+          }
+          th.querySelectorAll('th').forEach(el => el.classList.remove('sort-asc', 'sort-desc'));
+          thEl.classList.add(sortAsc ? 'sort-asc' : 'sort-desc');
+          drawTable();
+        });
+      });
+
+      elProd.addEventListener('change', drawTable);
+      elLoc.addEventListener('change', drawTable);
+      elMode.addEventListener('change', drawTable);
     }
-    th.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
 
     function drawTable() {
       const prodFilt = elProd.value;
       const locFilt = elLoc.value;
       const mode = elMode.value;
 
-      let totNeto = 0, totCu = 0, totAl = 0, countProds = 0;
-
+      let totNeto = 0, totCu = 0, totAl = 0, totEco = 0, countProds = 0;
       let html = '';
-
       let listToRender = [];
+
+      function sortArray(arr) {
+        if (!sortCol) return;
+        arr.sort((a, b) => {
+          let valA, valB;
+          if (sortCol === 'nombre') { valA = (a.mainName || a.producto || '').toLowerCase(); valB = (b.mainName || b.producto || '').toLowerCase(); }
+          else if (sortCol === 'codigo') { valA = a.codigo || ''; valB = b.codigo || ''; }
+          else if (sortCol === 'cantidad') { valA = a.mainData ? a.mainData.cant : a.cantidad; valB = b.mainData ? b.mainData.cant : b.cantidad; }
+          else if (sortCol === 'neto') { valA = a.mainData ? a.mainData.neto : a.pesoNeto; valB = b.mainData ? b.mainData.neto : b.pesoNeto; }
+          else if (sortCol === 'cu') { valA = a.mainData ? a.mainData.cu : a.pesoCu; valB = b.mainData ? b.mainData.cu : b.pesoCu; }
+          else if (sortCol === 'al') { valA = a.mainData ? a.mainData.al : a.pesoAl; valB = b.mainData ? b.mainData.al : b.pesoAl; }
+          else if (sortCol === 'eco') { valA = a.mainData ? a.mainData.eco : a.impactoEco; valB = b.mainData ? b.mainData.eco : b.impactoEco; }
+          
+          if (valA < valB) return sortAsc ? -1 : 1;
+          if (valA > valB) return sortAsc ? 1 : -1;
+          return 0;
+        });
+      }
 
       if (mode === 'location') {
         ubicaciones.forEach(ub => {
           if (locFilt !== 'Todas' && ub.ubicacion !== locFilt) return;
           let ubHasData = false;
-          let ubNeto = 0, ubCu = 0, ubAl = 0, ubCant = 0;
+          let ubNeto = 0, ubCu = 0, ubAl = 0, ubCant = 0, ubEco = 0;
           let prodsArr = [];
 
           ub.productos.forEach(prod => {
             if (prodFilt !== 'Todos' && prod.producto !== prodFilt) return;
             ubHasData = true;
             ubNeto += prod.pesoNeto; ubCu += prod.pesoCu; ubAl += prod.pesoAl; ubCant += prod.cantidad;
+            ubEco += (prod.impactoEco || 0);
             countProds++;
             prodsArr.push(prod);
           });
@@ -506,14 +596,13 @@ function renderProductPages() {
           if (ubHasData) {
             listToRender.push({
               mainName: ub.ubicacion,
-              mainData: { neto: ubNeto, cu: ubCu, al: ubAl, cant: ubCant },
+              mainData: { neto: ubNeto, cu: ubCu, al: ubAl, cant: ubCant, eco: ubEco },
               children: prodsArr
             });
-            totNeto += ubNeto; totCu += ubCu; totAl += ubAl;
+            totNeto += ubNeto; totCu += ubCu; totAl += ubAl; totEco += ubEco;
           }
         });
       } else {
-        // Agrupación por PRODUCTO
         const prodsMap = {};
         ubicaciones.forEach(ub => {
           if (locFilt !== 'Todas' && ub.ubicacion !== locFilt) return;
@@ -522,7 +611,7 @@ function renderProductPages() {
             if (!prodsMap[prod.codigo]) {
               prodsMap[prod.codigo] = { 
                 mainName: prod.producto, codigo: prod.codigo,
-                mainData: { neto: 0, cu: 0, al: 0, cant: 0 }, 
+                mainData: { neto: 0, cu: 0, al: 0, cant: 0, eco: 0 }, 
                 children: [] 
               };
             }
@@ -530,75 +619,80 @@ function renderProductPages() {
             prodsMap[prod.codigo].mainData.cu += prod.pesoCu;
             prodsMap[prod.codigo].mainData.al += prod.pesoAl;
             prodsMap[prod.codigo].mainData.cant += prod.cantidad;
+            prodsMap[prod.codigo].mainData.eco += (prod.impactoEco || 0);
             
-            // Los hijos ahora serán las ubicaciones de ese producto
             prodsMap[prod.codigo].children.push({ 
               ...prod, 
               isChildUbic: true,
-              nombreMostrar: ub.ubicacion // Para corregir el undefined
+              nombreMostrar: ub.ubicacion 
             });
             countProds++;
           });
         });
         Object.values(prodsMap).forEach(p => {
           listToRender.push(p);
-          totNeto += p.mainData.neto; totCu += p.mainData.cu; totAl += p.mainData.al;
+          totNeto += p.mainData.neto; totCu += p.mainData.cu; totAl += p.mainData.al; totEco += p.mainData.eco;
         });
       }
 
+      sortArray(listToRender);
+
       listToRender.forEach((item, i) => {
+        if (item.children) sortArray(item.children);
+
+        const groupKey = `${tipo}-${mode}-${item.codigo || item.mainName}`;
+        const isGroupOpen = filasAbiertas.has(groupKey);
+
         let cantMain = item.mainData.cant;
         if (tipo === '112' || tipo === '104') cantMain = cantMain / 1000;
 
         let colsMain = `<td>${item.codigo || '—'}</td>`;
         if (tipo === '112' || tipo === '104') {
-          colsMain += `<td><b>${fmt(cantMain)}</b></td><td><b>${fmt(item.mainData.neto / 1000)} t</b></td><td><b>${fmt(item.mainData.cu / 1000)} t</b></td><td><b>${fmt(item.mainData.al / 1000)} t</b></td>`;
+          colsMain += `<td><b>${fmt(cantMain)}</b></td><td><b>${fmt(item.mainData.neto / 1000)} t</b></td><td><b>${fmt(item.mainData.cu / 1000)} t</b></td><td><b>${fmt(item.mainData.al / 1000)} t</b></td><td><b>${fmtMoney(item.mainData.eco)}</b></td>`;
         } else {
-          // 🟢 102 y 106 ahora en Toneladas
           colsMain += `<td><b>${fmt(item.mainData.neto / 1000)} t</b></td>`;
         }
 
-        html += `<tr class="group-row" data-idx="${i}">
-          <td><span class="chev" id="chev-${tipo}-${i}">▶</span> ${mode === 'location' ? 'Ubicación' : 'Producto'}</td>
+        html += `<tr class="group-row" data-idx="${i}" data-gkey="${groupKey}">
+          <td><span class="chev" id="chev-${tipo}-${i}">${isGroupOpen ? '▼' : '▶'}</span> ${mode === 'location' ? 'Ubicación' : 'Producto'}</td>
           <td><b>${item.mainName}</b></td>
           ${colsMain}
         </tr>`;
 
         item.children.forEach(child => {
+          const childKey = `${groupKey}-${child.codigo}-${child.nombreMostrar || ''}`;
+          const isChildOpen = filasAbiertas.has(childKey);
+
           let cantChild = child.cantidad;
           if (tipo === '112' || tipo === '104') cantChild = cantChild / 1000;
 
           let colsChild = `<td>${child.codigo}</td>`;
           if (tipo === '112' || tipo === '104') {
-            colsChild += `<td>${fmt(cantChild)}</td><td>${fmt(child.pesoNeto / 1000)} t</td><td>${fmt(child.pesoCu / 1000)} t</td><td>${fmt(child.pesoAl / 1000)} t</td>`;
+            colsChild += `<td>${fmt(cantChild)}</td><td>${fmt(child.pesoNeto / 1000)} t</td><td>${fmt(child.pesoCu / 1000)} t</td><td>${fmt(child.pesoAl / 1000)} t</td><td>${fmtMoney(child.impactoEco)}</td>`;
           } else {
-            // 🟢 102 y 106 ahora en Toneladas
             colsChild += `<td>${fmt(child.pesoNeto / 1000)} t</td>`;
           }
 
-          // Nivel 2
           let nomHijo = mode === 'location' ? (child.producto + ' ('+child.codigo+')') : (child.nombreMostrar || child.ubicacion);
           
-          html += `<tr class="subrow child-${tipo}-${i}" hidden>
+          html += `<tr class="subrow child-${tipo}-${i}" data-ckey="${childKey}" ${isGroupOpen ? '' : 'hidden'}>
             <td>↳ ${mode === 'location' ? 'Prod' : 'Ubi'}</td>
             <td>${nomHijo}</td>
             ${colsChild}
           </tr>`;
 
-          // Nivel 3 (Lotes)
           child.lotes.forEach(lote => {
             let cantLote = lote.cantidad;
             if (tipo === '112' || tipo === '104') cantLote = cantLote / 1000;
 
             let colsLote = `<td>—</td>`;
             if (tipo === '112' || tipo === '104') {
-              colsLote += `<td>${fmt(cantLote)}</td><td>${fmt(lote.pesoNeto / 1000)} t</td><td>${fmt(lote.pesoCu / 1000)} t</td><td>${fmt(lote.pesoAl / 1000)} t</td>`;
+              colsLote += `<td>${fmt(cantLote)}</td><td>${fmt(lote.pesoNeto / 1000)} t</td><td>${fmt(lote.pesoCu / 1000)} t</td><td>${fmt(lote.pesoAl / 1000)} t</td><td>${fmtMoney(lote.impactoEco)}</td>`;
             } else {
-              // 🟢 102 y 106 ahora en Toneladas
               colsLote += `<td>${fmt(lote.pesoNeto / 1000)} t</td>`;
             }
 
-            html += `<tr class="subrow-2 child-lote-${tipo}-${i}-${child.codigo}" hidden>
+            html += `<tr class="subrow-2 child-lote-${tipo}-${i}-${child.codigo}" ${(isGroupOpen && isChildOpen) ? '' : 'hidden'}>
               <td>↳ Lote</td>
               <td>${lote.lote}</td>
               ${colsLote}
@@ -607,9 +701,8 @@ function renderProductPages() {
         });
       });
 
-      const numCols = (tipo === '112' || tipo === '104') ? 7 : 4;
+      const numCols = (tipo === '112' || tipo === '104') ? 8 : 4;
 
-      // 🟢 ACTUALIZAR TARJETAS
       cardNeto.querySelector('.netTotal').textContent = fmt(totNeto / 1000) + ' t';
       cardNeto.querySelector('.netTotalKg').textContent = fmt(totNeto) + ' kg exactos';
       
@@ -617,29 +710,41 @@ function renderProductPages() {
         cardCu.querySelector('.cuTotal').textContent = fmt(countProds);
         cardCu.querySelector('.cuTotalKg').textContent = 'registros';
       } else {
-        const tcu = page.querySelector('.cuTotal');
-        const tcuKg = page.querySelector('.cuTotalKg');
-        const tal = page.querySelector('.alTotal');
-        const talKg = page.querySelector('.alTotalKg');
-
-        tcu.textContent = fmt(totCu / 1000) + ' t';
-        tcuKg.textContent = fmt(totCu) + ' kg exactos';
-        tal.textContent = fmt(totAl / 1000) + ' t';
-        talKg.textContent = fmt(totAl) + ' kg exactos';
+        page.querySelector('.cuTotal').textContent = fmt(totCu / 1000) + ' t';
+        page.querySelector('.cuTotalKg').textContent = fmt(totCu) + ' kg exactos';
+        page.querySelector('.alTotal').textContent = fmt(totAl / 1000) + ' t';
+        page.querySelector('.alTotalKg').textContent = fmt(totAl) + ' kg exactos';
+        page.querySelector('.ecoTotal').textContent = fmtMoney(totEco);
       }
 
       page.querySelector('.productCount').textContent = countProds + ' registro(s)';
-
       page.querySelector('.productRows').innerHTML = html || `<tr><td colspan="${numCols}" class="empty">Sin registros.</td></tr>`;
 
-      // Listeners de Expansión (Niveles 1 y 2)
       page.querySelectorAll('.group-row').forEach(row => {
         row.addEventListener('click', (e) => {
           if (e.target.closest('.subrow')) return;
           const idx = row.dataset.idx;
+          const gKey = row.dataset.gkey;
           const children = page.querySelectorAll(`.child-${tipo}-${idx}`);
           const isOpen = children.length && !children[0].hidden;
-          children.forEach(c => c.hidden = isOpen);
+          
+          if (isOpen) {
+            filasAbiertas.delete(gKey);
+            children.forEach(c => c.hidden = true);
+            const cods = [...children].map(c => c.querySelectorAll('td')[2].textContent.trim());
+            cods.forEach(cod => {
+              page.querySelectorAll(`.child-lote-${tipo}-${idx}-${cod}`).forEach(l => l.hidden = true);
+            });
+          } else {
+            filasAbiertas.add(gKey);
+            children.forEach(c => c.hidden = false);
+            children.forEach(c => {
+              if (filasAbiertas.has(c.dataset.ckey)) {
+                const cod = c.querySelectorAll('td')[2].textContent.trim();
+                page.querySelectorAll(`.child-lote-${tipo}-${idx}-${cod}`).forEach(l => l.hidden = false);
+              }
+            });
+          }
           page.querySelector(`#chev-${tipo}-${idx}`).textContent = isOpen ? '▶' : '▼';
         });
       });
@@ -647,24 +752,147 @@ function renderProductPages() {
       page.querySelectorAll('.subrow').forEach(row => {
         row.addEventListener('click', (e) => {
           e.stopPropagation();
+          const cKey = row.dataset.ckey;
           const match = row.className.match(new RegExp('child-' + tipo + '-(\\d+)'));
           if (!match) return;
           const idx = match[1];
-          const cod = row.querySelectorAll('td')[2].textContent.trim(); // El código está en la 3ra columna
+          const cod = row.querySelectorAll('td')[2].textContent.trim(); 
           
           const children = page.querySelectorAll(`.child-lote-${tipo}-${idx}-${cod}`);
           const isOpen = children.length && !children[0].hidden;
+          
+          if (isOpen) {
+            filasAbiertas.delete(cKey);
+          } else {
+            filasAbiertas.add(cKey);
+          }
           children.forEach(c => c.hidden = isOpen);
         });
       });
     }
 
-    elProd.addEventListener('change', drawTable);
-    elLoc.addEventListener('change', drawTable);
-    elMode.addEventListener('change', drawTable);
-
     drawTable();
   });
+}
+
+// 🟢 Construye el HTML limpio (sin botones, con datos fijos inyectados y 100% interactivo)
+function generarHtmlSnapshot() {
+  // Clonamos el documento base desde el DOM original pero limpiamos el contenido dinámico de las páginas de producto
+  // para que al abrir el archivo local se renderice limpio desde cero con los eventos intactos
+  const docClone = document.documentElement.cloneNode(true);
+  
+  // 1. Eliminar botones de acción y texto de actualización automática
+  const btnRefreshClone = docClone.querySelector('#btnRefresh');
+  const btnSendClone = docClone.querySelector('#btnSendEmail');
+  const metaDateClone = docClone.querySelector('.meta-date');
+  const liveBadgeClone = docClone.querySelector('.live');
+  const loadingClone = docClone.querySelector('#loading');
+  
+  if (btnRefreshClone) btnRefreshClone.remove();
+  if (btnSendClone) btnSendClone.remove();
+  if (metaDateClone) metaDateClone.remove();
+  if (loadingClone) loadingClone.remove();
+  if (liveBadgeClone) {
+    liveBadgeClone.textContent = '● REPORTE ESTÁTICO';
+    liveBadgeClone.style.background = '#52677d';
+  }
+
+  // 2. Vaciar los contenedores de páginas de producto para que al abrir el HTML local se inicialicen con sus listeners
+  ['product112', 'product104', 'product102', 'product106'].forEach(id => {
+    const sec = docClone.querySelector('#' + id);
+    if (sec) sec.innerHTML = '';
+  });
+
+  // 3. Inyectar la variable DATA congelada dentro del script de snapshot
+  const snapScript = docClone.querySelector('#snapshot-data-script');
+  if (snapScript) {
+    snapScript.textContent = `window.SNAPSHOT_DATA = ${JSON.stringify(DATA)};`;
+  }
+
+  return '<!DOCTYPE html>\n' + docClone.outerHTML;
+}
+
+function descargarArchivoBlob(blob, nombreArchivo) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nombreArchivo;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function base64ToBlob(base64, mimeType) {
+  const byteCharacters = atob(base64);
+  const byteNumbers = new Array(byteCharacters.length);
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+  return new Blob([byteArray], { type: mimeType });
+}
+
+async function descargarYEnviar() {
+  if (!DATA) {
+    alert('Espera a que carguen los datos antes de descargar.');
+    return;
+  }
+
+  const btn = document.getElementById('btnSendEmail');
+  btn.disabled = true;
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
+
+  let htmlDescargado = false;
+  let excelDescargado = false;
+  let msgCorreo = '';
+
+  try {
+    // 1. Generar y descargar el HTML interactivo congelado (sin botones)
+    const cleanHtmlContent = generarHtmlSnapshot();
+    const blobHTML = new Blob([cleanHtmlContent], { type: 'text/html;charset=utf-8' });
+    descargarArchivoBlob(blobHTML, 'Dashboard_Inventario.html');
+    htmlDescargado = true;
+
+    // 2. Obtener y descargar el Google Sheet original en formato Excel (.xlsx)
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Descargando Excel...';
+    const excelRes = await apiGet('getExcelFile');
+    if (excelRes && excelRes.ok && excelRes.base64) {
+      const blobExcel = base64ToBlob(excelRes.base64, excelRes.mimeType);
+      descargarArchivoBlob(blobExcel, excelRes.fileName || 'Inventario_Planta.xlsx');
+      excelDescargado = true;
+    } else {
+      throw new Error((excelRes && excelRes.msg) || 'No se pudo descargar el Excel desde Google Sheets.');
+    }
+
+    // 3. Enviar el correo con ambos archivos adjuntos
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando correo...';
+    const mailRes = await apiPost({
+      action: 'enviarCorreoDashboard',
+      htmlContent: cleanHtmlContent
+    });
+
+    if (mailRes && mailRes.ok) {
+      msgCorreo = '✅ Correo enviado exitosamente.';
+    } else {
+      msgCorreo = '❌ Error al enviar correo: ' + ((mailRes && mailRes.msg) || 'Falta de permisos en Apps Script.');
+    }
+
+  } catch (err) {
+    console.error(err);
+    msgCorreo = '❌ Error en el proceso: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+
+    alert(
+      `Resumen de operación:\n` +
+      `• HTML Interactivo: ${htmlDescargado ? '✅ Descargado' : '❌ Error'}\n` +
+      `• Excel Original (.xlsx): ${excelDescargado ? '✅ Descargado' : '❌ Error'}\n` +
+      `• Envío de Correo: ${msgCorreo}`
+    );
+  }
 }
 
 document.querySelectorAll('.navbtn').forEach(btn => {
@@ -681,14 +909,22 @@ document.querySelectorAll('.navbtn').forEach(btn => {
 document.getElementById('searchLocation').addEventListener('input', renderLocations);
 
 function tick() {
+  if (IS_SNAPSHOT) return;
   segundosRestantes--;
-  if (segundosRestantes <= 0) cargarDatos(false);
+  if (segundosRestantes <= 0) cargarDatos(false, false);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  cargarDatos(true);
-  setInterval(tick, 1000);
+  if (IS_SNAPSHOT) {
+    // Si es el archivo descargado, renderiza inmediatamente con los datos fijos y NO inicia el temporizador
+    renderAll();
+    document.getElementById('updateTime').textContent =
+      new Date(DATA.timestamp).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (Fijo)';
+  } else {
+    cargarDatos(true, true);
+    setInterval(tick, 1000);
+  }
 });
 </script>
 </body>
-</html>
+</html> 
