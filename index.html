@@ -1035,7 +1035,7 @@ async function descargarYEnviar() {
     archivosAdjuntosBase64.push({ nombre: 'Dashboard_Inventario.html', tipo: 'text/html', base64: base64HTML });
 
     // 2. Generar Excel y prepararlo
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando Excel...';
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando...';
     const excelRes = await apiGet('getExcelFile');
     
     if (excelRes && excelRes.ok && excelRes.base64) {
