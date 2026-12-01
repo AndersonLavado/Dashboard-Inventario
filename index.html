@@ -23,12 +23,78 @@ header{background:#fff;color:#1A1A1A;padding:15px 24px;display:flex;align-items:
 main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 16px}.section-head h2{margin:0;font-size:21px;border-left:4px solid #E30613;padding-left:10px}.section-head p{margin:4px 0 0;color:var(--muted)}.section-tag{color:#E30613;background:#fff0f1;padding:7px 10px;border-radius:8px;font-weight:750;font-size:12px;white-space:nowrap;border:1px solid #ffd1d5}
 .grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.kpi,.panel,.location-card{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.kpi{padding:17px;min-width:0}.kpi-top{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:650;font-size:12px}.kpi-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fff0f1;color:#E30613;font-size:21px;flex-shrink:0}.kpi-value{font-size:clamp(22px,2.1vw,31px);font-weight:850;letter-spacing:-.7px;margin:8px 0 2px}.kpi-sub{font-size:12px;color:var(--muted)}.progress{height:8px;background:#e8eef2;border-radius:99px;overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#E30613,#ff5963);border-radius:99px}.two-col{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);margin-bottom:16px}.panel{overflow:hidden}.panel-title{background:#fff;color:#1A1A1A;padding:13px 15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #E30613}.panel-body{padding:15px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}th{background:#F5F5F7;color:#333;text-align:left;font-weight:750;white-space:nowrap;border-top:1px solid #D1D1D6}td,th{padding:11px 10px;border-bottom:1px solid #e7edf1}tbody tr:hover{background:#f7fbfa}.status{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.ok{color:#087f5b;background:#dcf7eb}.warn{color:#a45b00;background:#fff0d6}.late{color:#c52e38;background:#ffe4e6}.idle{color:#52677d;background:#e9eff4}.mini-progress{display:flex;align-items:center;gap:8px;min-width:105px}.mini-progress .progress{flex:1;margin:0;height:7px;min-width:55px}.mini-progress b{font-size:11px;min-width:30px}.chart-area{height:250px;display:flex;align-items:flex-end;gap:12px;padding:20px 10px 28px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 48px,#eaf0f3 49px,#eaf0f3 50px)}.bar-col{height:100%;flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:7px;min-width:0}.bar{width:min(36px,70%);background:linear-gradient(#26c6a3,#087f68);border-radius:6px 6px 0 0;min-height:3px;position:relative}.bar-label{font-size:10px;color:var(--muted);text-align:center}.bar-val{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:#E30613;white-space:nowrap}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:5px;min-width:155px;flex:1}.field label{font-size:12px;color:#52677d;font-weight:750}.field input,.field select{border:1px solid #E30613;border-radius:9px;background:white;padding:10px 11px;color:var(--ink);font:inherit;min-width:0;width:100%;outline:none;min-height:43px}.field input:focus,.field select:focus{border-color:#E30613;box-shadow:0 0 0 3px #E3061322}.filter-panel{padding:14px;margin-bottom:16px}.location-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-card{padding:16px;border-top:3px solid #E30613}.location-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.location-title h3{margin:0;font-size:16px}.location-title p{margin:3px 0;color:var(--muted);font-size:12px}.loc-metric{display:flex;justify-content:space-between;align-items:end;margin:14px 0 8px}.loc-metric strong{font-size:24px}.loc-meta{font-size:12px;color:var(--muted)}.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #e8eef2;padding-top:12px;margin-top:12px}.time-label{font-size:11px;color:var(--muted);margin-bottom:3px}.time-value{font-weight:750;font-size:12px}.expand{border:0;background:transparent;color:#E30613;font:inherit;font-weight:800;cursor:pointer;padding:8px 0 0;text-align:left;display:inline-block;transition:color .2s}.expand:hover{color:#b80510}.detail{margin-top:10px;padding:11px;background:#fff6f6;border:1px solid #ffdadd;border-radius:9px;font-size:12px;display:grid;gap:5px}.detail.hidden-detail{display:none!important}.summary-strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.summary-box{padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}.summary-box .s-label{font-size:12px;color:var(--muted)}.summary-box strong{display:block;font-size:23px;margin-top:5px}.product-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}.product-kpi{padding:20px;border-radius:14px;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}.product-kpi .symbol{font-size:21px;font-weight:900;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#fff0f1;color:#E30613;margin-bottom:10px}.product-kpi.cu .symbol{background:#fff0f1;color:#E30613}.product-kpi.al .symbol{background:#f0f0f2;color:#555}.product-kpi .label{color:var(--muted);font-size:12px}.product-kpi strong{display:block;font-size:clamp(22px,2vw,30px);margin:4px 0}.product-kpi small{color:var(--muted)}.product-table{min-width:760px}.group-row{cursor:pointer}.group-row td:first-child{font-weight:800}.chev{display:inline-block;width:19px;color:#E30613;font-size:14px}.subrow{background:#fbfdfd}.subrow td{padding-left:28px}.subrow-2{background:#f4f9f8}.subrow-2 td{padding-left:45px}.empty{padding:25px;text-align:center;color:var(--muted)}.footnote{color:var(--muted);font-size:11px;margin-top:12px}.pill{display:inline-block;background:#fff0f1;color:#B80510;padding:4px 8px;border-radius:6px;font-size:11px}
 .loading{position:fixed;inset:0;background:rgba(255,255,255,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:9999}.loading.show{display:flex}.spinner{width:48px;height:48px;border:4px solid #D1D1D6;border-top-color:#E30613;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-/* 🟢 Estilos para ordenamiento */
 th.sortable { cursor: pointer; position: relative; padding-right: 20px; user-select: none; }
 th.sortable:hover { background: #e5e5e5; }
 th.sortable::after { content: '⇅'; position: absolute; right: 5px; color: #999; font-size: 10px; top: 50%; transform: translateY(-50%); }
 th.sort-asc::after { content: '▲'; color: #E30613; }
 th.sort-desc::after { content: '▼'; color: #E30613; }
+
+  /* 🟢 Estilos para la zona de carga de archivos */
+.dropzone {
+  border: 2px dashed #D1D1D6;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  background: #fafafa;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.dropzone:hover {
+  border-color: #E30613;
+  background: #FFF0F0;
+}
+.dropzone i {
+  font-size: 24px;
+  color: #E30613;
+}
+.dropzone span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+}
+.btn-add-file {
+  display: inline-block;
+  padding: 8px 15px;
+  background: #E30613;
+  color: white;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  text-align: center;
+}
+.btn-add-file:hover {
+  background: #b8000f;
+}
+  
+/* 🟢 ESTILOS CORREGIDOS PARA QUE EL MODAL FLOTE */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: #FFF; border-radius: 14px; max-width: 650px; width: 100%; padding: 26px 24px; text-align: left; box-shadow: 0 20px 60px rgba(0,0,0,0.35); animation: fadeIn 0.3s ease; max-height: 90vh; overflow-y: auto; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+.modal-box h3 { font-size: 17px; margin-bottom: 15px; color: #E30613; }
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.form-group label { font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; }
+.form-group input, .form-group textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 14px; width: 100%; }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.file-list { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 10px; margin-bottom: 15px; }
+.file-item { display: flex; align-items: center; justify-content: space-between; padding: 8px; border-bottom: 1px solid #ddd; font-size: 12px; }
+.file-item:last-child { border-bottom: none; }
+.file-icon { color: #2563eb; margin-right: 8px; }
+.btn-remove-file { background: none; border: none; color: #E30613; cursor: pointer; font-size: 16px; padding: 4px; }
+.btn-remove-file:hover { color: #b8000f; }
+.btns { display: flex; gap: 10px; margin-top: 15px; }
+.btns button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14px; }
+.btn-no { background: #e2e8f0; color: #333; }
+.btn-dl { background: #E30613; color: #fff; }
+
 @media(max-width:1100px){.layout{grid-template-columns:180px minmax(0,1fr)}main{padding:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){header{padding:14px}.layout{display:block}aside{position:sticky;top:0;z-index:5;flex-direction:row;overflow:auto;padding:8px;gap:5px}.navbtn{white-space:nowrap;padding:10px;font-size:12px}.navbtn span:first-child{width:auto}.navnote{display:none}main{padding:12px}.kpis{gap:9px}.kpi{padding:12px}.kpi-icon{width:32px;height:32px}.location-grid,.product-kpis{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.head-meta{gap:8px}.head-meta .meta-date{display:none}.section-head{align-items:center}.section-head h2{font-size:18px}.panel-body{padding:10px}.time-grid{gap:8px}}
 </style>
@@ -118,7 +184,6 @@ th.sort-desc::after { content: '▼'; color: #E30613; }
       <div class="label">Peso Cu</div>
       <strong class="cuTotal">0 t</strong>
       <small class="cuTotalKg">0 kg exactos</small>
-      <!-- 🟢 Nuevo campo de Impacto Económico aquí -->
       <div class="eco-info" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ccc; font-size: 12px; color: #166534; font-weight: 700; display: none;">
         Impacto Eco: <span class="ecoTotal">$ 0.00</span>
       </div>
@@ -150,10 +215,59 @@ th.sort-desc::after { content: '▼'; color: #E30613; }
 </main>
 </div>
 
+<!-- 🟢 MODAL DE ENVÍO DE CORREO FLOTANTE -->
+<div class="modal-overlay" id="modal-correo">
+  <div class="modal-box">
+    <h3><i class="fas fa-envelope"></i> Enviar Reporte por Correo</h3>
+    
+    <div class="form-group">
+      <label>Para (separar con comas para múltiples):</label>
+      <input type="text" id="email-para" value="dcsc@gmail.com">
+    </div>
+    
+    <div class="form-group">
+      <label>Copia (CC) (separar con comas):</label>
+      <input type="text" id="email-cc" value="pepito@gmail.com">
+    </div>
+
+    <div class="form-group">
+      <label>Asunto:</label>
+      <input type="text" id="email-asunto" value="Dashboard de Inventario en Planta - CELSA">
+    </div>
+
+    <div class="form-group">
+      <label>Mensaje:</label>
+      <textarea id="email-mensaje" rows="5"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Archivos Adjuntos:</label>
+      
+      <!-- Lista de archivos cargados -->
+      <div class="file-list" id="lista-archivos-adjuntos" style="display: none;">
+        <!-- Aquí se inyectarán los archivos con JS -->
+      </div>
+
+      <!-- Zona para subir archivos (Dropzone) -->
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('input-file').click()">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <span>Haz clic aquí para subir más archivos</span>
+        <span style="font-size: 11px; font-weight: normal;">(Fotos, PDFs, Word, etc.)</span>
+      </div>
+      <!-- Input oculto para seleccionar archivos -->
+      <input type="file" id="input-file" multiple style="display: none;" onchange="agregarArchivosManuales(this.files)">
+    </div>
+
+    <div class="btns">
+      <button class="btn-no" onclick="cerrarModalCorreo()">Cancelar</button>
+      <button class="btn-dl" onclick="enviarCorreoConfirmado()" id="btn-confirmar-envio">📨 Confirmar y Enviar</button>
+    </div>
+  </div>
+</div>
+
 <div class="loading" id="loading"><div class="spinner"></div><p style="font-weight:700;color:#555">Cargando datos del dashboard...</p></div>
 
 <script id="snapshot-data-script">
-  // En el dashboard en vivo esto es null. En el archivo descargado contendrá los datos congelados.
   window.SNAPSHOT_DATA = null;
 </script>
 
@@ -161,7 +275,7 @@ th.sort-desc::after { content: '▼'; color: #E30613; }
 const API_URL = 'https://script.google.com/macros/s/AKfycbx4UvnvL2JwBTSPXjADy_vqqW_4aVn-VFS4yGxmC5t4DwC6YZ_Jp0V9cmj5lX994yy_/exec'; 
 
 let DATA = window.SNAPSHOT_DATA || null;
-const IS_SNAPSHOT = Boolean(window.SNAPSHOT_DATA); // Detecta si es un archivo descargado
+const IS_SNAPSHOT = Boolean(window.SNAPSHOT_DATA);
 let segundosRestantes = 60;
 
 let sortCol = '';
@@ -248,7 +362,7 @@ async function apiPost(body) {
 }
 
 async function cargarDatos(manual, esPrimeraCarga = false) {
-  if (IS_SNAPSHOT) return; // Bloquea cualquier actualización si es un archivo descargado
+  if (IS_SNAPSHOT) return;
 
   const btn = document.getElementById('btnRefresh');
   const icon = btn ? btn.querySelector('i') : null;
@@ -774,35 +888,31 @@ function renderProductPages() {
   });
 }
 
-// 🟢 Construye el HTML limpio (sin botones, con datos fijos inyectados y 100% interactivo)
 function generarHtmlSnapshot() {
-  // Clonamos el documento base desde el DOM original pero limpiamos el contenido dinámico de las páginas de producto
-  // para que al abrir el archivo local se renderice limpio desde cero con los eventos intactos
   const docClone = document.documentElement.cloneNode(true);
-  
-  // 1. Eliminar botones de acción y texto de actualización automática
   const btnRefreshClone = docClone.querySelector('#btnRefresh');
   const btnSendClone = docClone.querySelector('#btnSendEmail');
   const metaDateClone = docClone.querySelector('.meta-date');
   const liveBadgeClone = docClone.querySelector('.live');
   const loadingClone = docClone.querySelector('#loading');
+  const modalCorreoClone = docClone.querySelector('#modal-correo');
   
   if (btnRefreshClone) btnRefreshClone.remove();
   if (btnSendClone) btnSendClone.remove();
   if (metaDateClone) metaDateClone.remove();
   if (loadingClone) loadingClone.remove();
+  if (modalCorreoClone) modalCorreoClone.remove(); 
+  
   if (liveBadgeClone) {
     liveBadgeClone.textContent = '● REPORTE ESTÁTICO';
     liveBadgeClone.style.background = '#52677d';
   }
 
-  // 2. Vaciar los contenedores de páginas de producto para que al abrir el HTML local se inicialicen con sus listeners
   ['product112', 'product104', 'product102', 'product106'].forEach(id => {
     const sec = docClone.querySelector('#' + id);
     if (sec) sec.innerHTML = '';
   });
 
-  // 3. Inyectar la variable DATA congelada dentro del script de snapshot
   const snapScript = docClone.querySelector('#snapshot-data-script');
   if (snapScript) {
     snapScript.textContent = `window.SNAPSHOT_DATA = ${JSON.stringify(DATA)};`;
@@ -810,6 +920,10 @@ function generarHtmlSnapshot() {
 
   return '<!DOCTYPE html>\n' + docClone.outerHTML;
 }
+
+// 🟢 Variable global para almacenar los archivos en Base64 temporalmente
+// 🟢 Variable global para almacenar los archivos en Base64 temporalmente
+let archivosAdjuntosBase64 = [];
 
 function descargarArchivoBlob(blob, nombreArchivo) {
   const url = URL.createObjectURL(blob);
@@ -832,6 +946,71 @@ function base64ToBlob(base64, mimeType) {
   return new Blob([byteArray], { type: mimeType });
 }
 
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+// 🟢 Renderiza la lista de archivos en el modal
+function renderizarArchivosModal() {
+  const contenedor = document.getElementById('lista-archivos-adjuntos');
+  const dropzone = document.getElementById('dropzone');
+
+  if (archivosAdjuntosBase64.length === 0) {
+    contenedor.style.display = 'none';
+    dropzone.style.display = 'flex';
+    return;
+  }
+
+  contenedor.style.display = 'block';
+  dropzone.style.display = 'flex';
+  
+  // Cambiamos el texto del dropzone si ya hay archivos
+  dropzone.innerHTML = `
+    <i class="fas fa-plus-circle"></i>
+    <span>Haz clic aquí para agregar más archivos</span>
+  `;
+
+  contenedor.innerHTML = archivosAdjuntosBase64.map((file, index) => `
+    <div class="file-item">
+      <div style="display: flex; align-items: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+        <i class="fas fa-file-alt file-icon"></i>
+        <span title="${file.nombre}">${file.nombre}</span>
+      </div>
+      <button class="btn-remove-file" onclick="eliminarAdjunto(${index})" title="Eliminar archivo">
+        <i class="fas fa-trash"></i>
+      </button>
+    </div>
+  `).join('');
+}
+
+window.eliminarAdjunto = function(index) {
+  archivosAdjuntosBase64.splice(index, 1);
+  renderizarArchivosModal();
+};
+
+// 🟢 NUEVA FUNCIÓN: Agregar archivos desde la PC del usuario
+async function agregarArchivosManuales(files) {
+  if (!files || files.length === 0) return;
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const base64 = await blobToBase64(file);
+    archivosAdjuntosBase64.push({
+      nombre: file.name,
+      tipo: file.type || 'application/octet-stream',
+      base64: base64
+    });
+  }
+  
+  renderizarArchivosModal();
+  document.getElementById('input-file').value = ''; // Limpiar input
+}
+
 async function descargarYEnviar() {
   if (!DATA) {
     alert('Espera a que carguen los datos antes de descargar.');
@@ -843,55 +1022,113 @@ async function descargarYEnviar() {
   const originalText = btn.innerHTML;
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
 
-  let htmlDescargado = false;
-  let excelDescargado = false;
-  let msgCorreo = '';
+  archivosAdjuntosBase64 = []; // Limpiar anteriores
 
   try {
-    // 1. Generar y descargar el HTML interactivo congelado (sin botones)
+    // 1. Generar HTML y prepararlo para base64
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando HTML...';
     const cleanHtmlContent = generarHtmlSnapshot();
     const blobHTML = new Blob([cleanHtmlContent], { type: 'text/html;charset=utf-8' });
     descargarArchivoBlob(blobHTML, 'Dashboard_Inventario.html');
-    htmlDescargado = true;
+    
+    const base64HTML = await blobToBase64(blobHTML);
+    archivosAdjuntosBase64.push({ nombre: 'Dashboard_Inventario.html', tipo: 'text/html', base64: base64HTML });
 
-    // 2. Obtener y descargar el Google Sheet original en formato Excel (.xlsx)
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Descargando Excel...';
+    // 2. Generar Excel y prepararlo
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando Excel...';
     const excelRes = await apiGet('getExcelFile');
+    
     if (excelRes && excelRes.ok && excelRes.base64) {
       const blobExcel = base64ToBlob(excelRes.base64, excelRes.mimeType);
       descargarArchivoBlob(blobExcel, excelRes.fileName || 'Inventario_Planta.xlsx');
-      excelDescargado = true;
+      
+      archivosAdjuntosBase64.push({ 
+        nombre: excelRes.fileName || 'Inventario_Planta.xlsx', 
+        tipo: excelRes.mimeType || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 
+        base64: excelRes.base64 
+      });
     } else {
-      throw new Error((excelRes && excelRes.msg) || 'No se pudo descargar el Excel desde Google Sheets.');
+      throw new Error((excelRes && excelRes.msg) || 'No se pudo descargar el Excel.');
     }
 
-    // 3. Enviar el correo con ambos archivos adjuntos
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando correo...';
-    const mailRes = await apiPost({
-      action: 'enviarCorreoDashboard',
-      htmlContent: cleanHtmlContent
+    // 3. Configurar Modal y mensaje
+    let impactoTotal = 0;
+    const precioCobre = DATA.precioCobre || 0;
+    DATA.porTipo.forEach(tipoData => {
+      if (tipoData.tipo === '104' || tipoData.tipo === '112') {
+        tipoData.ubicaciones.forEach(ub => {
+          ub.productos.forEach(prod => {
+            impactoTotal += (prod.pesoCu / 1000) * precioCobre;
+          });
+        });
+      }
     });
 
-    if (mailRes && mailRes.ok) {
-      msgCorreo = '✅ Correo enviado exitosamente.';
-    } else {
-      msgCorreo = '❌ Error al enviar correo: ' + ((mailRes && mailRes.msg) || 'Falta de permisos en Apps Script.');
-    }
+    const mensajeHtml = `
+      <p>Buen día Estimados,</p>
+      <p>Adjunto el dashboard interactivo (con datos fijos al momento del corte) y el archivo Excel original con todas las hojas de registro.</p>
+      <p><b>Avance Global:</b> ${DATA.resumen.porcentajeGlobal}%</p>
+      <p><b>Impacto Económico Total (Cobre):</b> $${impactoTotal.toFixed(2)}</p>
+      <br>
+      <p>Saludos cordiales.</p>
+    `;
+
+    document.getElementById('email-mensaje').value = mensajeHtml;
+    renderizarArchivosModal();
+    document.getElementById('modal-correo').classList.add('show');
 
   } catch (err) {
     console.error(err);
-    msgCorreo = '❌ Error en el proceso: ' + err.message;
+    alert('❌ Error al preparar los archivos: ' + err.message);
   } finally {
     btn.disabled = false;
     btn.innerHTML = originalText;
-
-    alert(
-      `Resumen de operación:\n` +
-      `• HTML Interactivo: ${htmlDescargado ? '✅ Descargado' : '❌ Error'}\n` +
-      `• Excel Original (.xlsx): ${excelDescargado ? '✅ Descargado' : '❌ Error'}\n` +
-      `• Envío de Correo: ${msgCorreo}`
-    );
   }
+}
+
+async function enviarCorreoConfirmado() {
+  const btn = document.getElementById('btn-confirmar-envio');
+  
+  if (archivosAdjuntosBase64.length === 0) {
+    alert('⚠️ No hay archivos adjuntos para enviar.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+  const para = document.getElementById('email-para').value;
+  const cc = document.getElementById('email-cc').value;
+  const asunto = document.getElementById('email-asunto').value;
+  const mensaje = document.getElementById('email-mensaje').value;
+
+  try {
+    const mailRes = await apiPost({
+      action: 'enviarCorreoDashboard',
+      correosPara: para,
+      correosCc: cc,
+      asunto: asunto,
+      mensaje: mensaje,
+      archivos: archivosAdjuntosBase64
+    });
+
+    if (mailRes && mailRes.ok) {
+      alert('✅ Correo enviado exitosamente.');
+      cerrarModalCorreo();
+    } else {
+      throw new Error(mailRes.msg || 'Error desconocido al enviar el correo.');
+    }
+  } catch (err) {
+    console.error(err);
+    alert('❌ Error al enviar el correo:\n' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '📨 Confirmar y Enviar';
+  }
+}
+
+function cerrarModalCorreo() {
+  document.getElementById('modal-correo').classList.remove('show');
 }
 
 document.querySelectorAll('.navbtn').forEach(btn => {
@@ -915,7 +1152,6 @@ function tick() {
 
 window.addEventListener('DOMContentLoaded', () => {
   if (IS_SNAPSHOT) {
-    // Si es el archivo descargado, renderiza inmediatamente con los datos fijos y NO inicia el temporizador
     renderAll();
     document.getElementById('updateTime').textContent =
       new Date(DATA.timestamp).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' (Fijo)';
@@ -926,4 +1162,4 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </body>
-</html> 
+</html>
