@@ -29,7 +29,6 @@ th.sortable::after { content: '⇅'; position: absolute; right: 5px; color: #999
 th.sort-asc::after { content: '▲'; color: #E30613; }
 th.sort-desc::after { content: '▼'; color: #E30613; }
 
-  /* 🟢 Estilos para la zona de carga de archivos */
 .dropzone {
   border: 2px dashed #D1D1D6;
   border-radius: 8px;
@@ -73,8 +72,7 @@ th.sort-desc::after { content: '▼'; color: #E30613; }
 .btn-add-file:hover {
   background: #b8000f;
 }
-  
-/* 🟢 ESTILOS CORREGIDOS PARA QUE EL MODAL FLOTE */
+
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 20px; }
 .modal-overlay.show { display: flex; }
 .modal-box { background: #FFF; border-radius: 14px; max-width: 650px; width: 100%; padding: 26px 24px; text-align: left; box-shadow: 0 20px 60px rgba(0,0,0,0.35); animation: fadeIn 0.3s ease; max-height: 90vh; overflow-y: auto; }
@@ -215,10 +213,30 @@ th.sort-desc::after { content: '▼'; color: #E30613; }
 </main>
 </div>
 
-<!-- 🟢 MODAL DE ENVÍO DE CORREO FLOTANTE -->
+<div class="modal-overlay" id="modal-confirmar-descarga" style="z-index: 10001;">
+  <div class="modal-box" style="max-width: 450px; text-align: center;">
+    <div style="font-size: 40px; color: #E30613; margin-bottom: 15px;"><i class="fas fa-file-download"></i></div>
+    <h3 style="color: #E30613; margin-bottom: 10px;">¿Descargar archivos?</h3>
+    <p style="color: #666; font-size: 14px; margin-bottom: 25px;">
+      Se descargarán el Dashboard HTML y Excel. Si eliges "Omitir", pasaremos directamente al envío del correo.
+    </p>
+    <div class="btns" style="display: flex; gap: 10px;">
+      <button class="btn-no" onclick="confirmarYDescargar(false)" style="background: #e2e8f0; color: #333; border: none; padding: 12px; border-radius: 8px; cursor: pointer; flex: 1; font-weight: 700;">Omitir descarga</button>
+      <button class="btn-dl" onclick="confirmarYDescargar(true)" style="background: #E30613; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; flex: 2; font-weight: 700;">Sí, descargar</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-correo">
   <div class="modal-box">
-    <h3><i class="fas fa-envelope"></i> Enviar Reporte por Correo</h3>
+    
+    <div style="display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 15px;">
+      <div class="logo-block">
+        <div class="logo-box" style="font-size: 18px; padding: 6px 12px;">CELSA</div>
+        <div class="logo-sub" style="font-size: 7px;">CONDUCTORES ELÉCTRICOS</div>
+      </div>
+      <h3 style="margin: 0; border: none; padding: 0; color: #E30613;"><i class="fas fa-envelope"></i> Enviar Reporte por Correo</h3>
+    </div>
     
     <div class="form-group">
       <label>Para (separar con comas para múltiples):</label>
@@ -237,24 +255,33 @@ th.sort-desc::after { content: '▼'; color: #E30613; }
 
     <div class="form-group">
       <label>Mensaje:</label>
-      <textarea id="email-mensaje" rows="5"></textarea>
+
+      <div style="display: flex; gap: 5px; margin-bottom: 5px; background: #f8f9fa; padding: 5px; border: 1px solid #ccc; border-radius: 6px 6px 0 0; border-bottom: none;">
+        <button type="button" onclick="formatDoc('bold')" title="Negrita" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff; font-weight: bold;">B</button>
+        <button type="button" onclick="formatDoc('italic')" title="Cursiva" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff; font-style: italic;">I</button>
+        <button type="button" onclick="formatDoc('underline')" title="Subrayado" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff; text-decoration: underline;">U</button>
+        <div style="width: 1px; background: #ccc; margin: 0 5px;"></div>
+        <button type="button" onclick="formatDoc('insertUnorderedList')" title="Lista de viñetas" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff;"><i class="fas fa-list-ul"></i></button>
+        <button type="button" onclick="formatDoc('insertOrderedList')" title="Lista numerada" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff;"><i class="fas fa-list-ol"></i></button>
+        <button type="button" onclick="formatDoc('removeFormat')" title="Quitar formato" style="cursor: pointer; padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px; background: #fff; color: #E30613; margin-left: auto;"><i class="fas fa-eraser"></i></button>
+      </div>
+
+      <div id="email-mensaje" contenteditable="true" 
+           style="width: 100%; min-height: 120px; padding: 10px; border: 1px solid #ccc; border-radius: 0 0 6px 6px; background: #fff; font-family: inherit; font-size: 14px; outline: none; overflow-y: auto;">
+      </div>
     </div>
 
     <div class="form-group">
       <label>Archivos Adjuntos:</label>
-      
-      <!-- Lista de archivos cargados -->
+
       <div class="file-list" id="lista-archivos-adjuntos" style="display: none;">
-        <!-- Aquí se inyectarán los archivos con JS -->
       </div>
 
-      <!-- Zona para subir archivos (Dropzone) -->
       <div class="dropzone" id="dropzone" onclick="document.getElementById('input-file').click()">
         <i class="fas fa-cloud-upload-alt"></i>
         <span>Haz clic aquí para subir más archivos</span>
         <span style="font-size: 11px; font-weight: normal;">(Fotos, PDFs, Word, etc.)</span>
       </div>
-      <!-- Input oculto para seleccionar archivos -->
       <input type="file" id="input-file" multiple style="display: none;" onchange="agregarArchivosManuales(this.files)">
     </div>
 
@@ -921,8 +948,6 @@ function generarHtmlSnapshot() {
   return '<!DOCTYPE html>\n' + docClone.outerHTML;
 }
 
-// 🟢 Variable global para almacenar los archivos en Base64 temporalmente
-// 🟢 Variable global para almacenar los archivos en Base64 temporalmente
 let archivosAdjuntosBase64 = [];
 
 function descargarArchivoBlob(blob, nombreArchivo) {
@@ -955,7 +980,6 @@ function blobToBase64(blob) {
   });
 }
 
-// 🟢 Renderiza la lista de archivos en el modal
 function renderizarArchivosModal() {
   const contenedor = document.getElementById('lista-archivos-adjuntos');
   const dropzone = document.getElementById('dropzone');
@@ -969,7 +993,6 @@ function renderizarArchivosModal() {
   contenedor.style.display = 'block';
   dropzone.style.display = 'flex';
   
-  // Cambiamos el texto del dropzone si ya hay archivos
   dropzone.innerHTML = `
     <i class="fas fa-plus-circle"></i>
     <span>Haz clic aquí para agregar más archivos</span>
@@ -993,7 +1016,6 @@ window.eliminarAdjunto = function(index) {
   renderizarArchivosModal();
 };
 
-// 🟢 NUEVA FUNCIÓN: Agregar archivos desde la PC del usuario
 async function agregarArchivosManuales(files) {
   if (!files || files.length === 0) return;
 
@@ -1008,39 +1030,61 @@ async function agregarArchivosManuales(files) {
   }
   
   renderizarArchivosModal();
-  document.getElementById('input-file').value = ''; // Limpiar input
+  document.getElementById('input-file').value = ''; 
 }
 
-async function descargarYEnviar() {
+function descargarYEnviar() {
   if (!DATA) {
     alert('Espera a que carguen los datos antes de descargar.');
     return;
   }
+  document.getElementById('modal-confirmar-descarga').classList.add('show');
+}
+
+function cerrarModalConfirmar() {
+  document.getElementById('modal-confirmar-descarga').classList.remove('show');
+}
+
+function formatDoc(cmd, value = null) {
+  document.execCommand(cmd, false, value);
+  document.getElementById('email-mensaje').focus();
+}
+  
+async function confirmarYDescargar(debeDescargar) {
+  cerrarModalConfirmar();
 
   const btn = document.getElementById('btnSendEmail');
   btn.disabled = true;
   const originalText = btn.innerHTML;
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
 
-  archivosAdjuntosBase64 = []; // Limpiar anteriores
+  archivosAdjuntosBase64 = [];
 
   try {
-    // 1. Generar HTML y prepararlo para base64
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando HTML...';
+    if (debeDescargar) {
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando HTML...';
+    }
     const cleanHtmlContent = generarHtmlSnapshot();
     const blobHTML = new Blob([cleanHtmlContent], { type: 'text/html;charset=utf-8' });
-    descargarArchivoBlob(blobHTML, 'Dashboard_Inventario.html');
+    
+    if (debeDescargar) {
+      descargarArchivoBlob(blobHTML, 'Dashboard_Inventario.html');
+    }
     
     const base64HTML = await blobToBase64(blobHTML);
     archivosAdjuntosBase64.push({ nombre: 'Dashboard_Inventario.html', tipo: 'text/html', base64: base64HTML });
 
-    // 2. Generar Excel y prepararlo
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando...';
+    if (debeDescargar) {
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparando Excel...';
+    }
     const excelRes = await apiGet('getExcelFile');
     
     if (excelRes && excelRes.ok && excelRes.base64) {
       const blobExcel = base64ToBlob(excelRes.base64, excelRes.mimeType);
-      descargarArchivoBlob(blobExcel, excelRes.fileName || 'Inventario_Planta.xlsx');
+      
+      if (debeDescargar) {
+        descargarArchivoBlob(blobExcel, excelRes.fileName || 'Inventario_Planta.xlsx');
+      }
       
       archivosAdjuntosBase64.push({ 
         nombre: excelRes.fileName || 'Inventario_Planta.xlsx', 
@@ -1048,10 +1092,9 @@ async function descargarYEnviar() {
         base64: excelRes.base64 
       });
     } else {
-      throw new Error((excelRes && excelRes.msg) || 'No se pudo descargar el Excel.');
+      throw new Error((excelRes && excelRes.msg) || 'No se pudo obtener el Excel.');
     }
 
-    // 3. Configurar Modal y mensaje
     let impactoTotal = 0;
     const precioCobre = DATA.precioCobre || 0;
     DATA.porTipo.forEach(tipoData => {
@@ -1064,7 +1107,7 @@ async function descargarYEnviar() {
       }
     });
 
-    const mensajeHtml = `
+        const mensajeHtml = `
       <p>Buen día Estimados,</p>
       <p>Adjunto el dashboard interactivo (con datos fijos al momento del corte) y el archivo Excel original con todas las hojas de registro.</p>
       <p><b>Avance Global:</b> ${DATA.resumen.porcentajeGlobal}%</p>
@@ -1073,7 +1116,7 @@ async function descargarYEnviar() {
       <p>Saludos cordiales.</p>
     `;
 
-    document.getElementById('email-mensaje').value = mensajeHtml;
+    document.getElementById('email-mensaje').innerHTML = mensajeHtml;
     renderizarArchivosModal();
     document.getElementById('modal-correo').classList.add('show');
 
@@ -1100,7 +1143,7 @@ async function enviarCorreoConfirmado() {
   const para = document.getElementById('email-para').value;
   const cc = document.getElementById('email-cc').value;
   const asunto = document.getElementById('email-asunto').value;
-  const mensaje = document.getElementById('email-mensaje').value;
+   const mensaje = document.getElementById('email-mensaje').innerHTML;
 
   try {
     const mailRes = await apiPost({
